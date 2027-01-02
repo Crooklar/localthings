@@ -393,8 +393,8 @@ MICROWAVE_MODE = Capability(
             value_fn=lambda opts: option_value(opts, "Sound") == "On",
             write_fn=_sound_write,
         ),
-        # The Lamp token's three writers waive Remote Control: it doesn't heat, and
-        # TP2X_DA-KS-MICROWAVE-0101X applied it with Remote Control off.
+        # The Lamp and UpperLamp writers waive Remote Control: they don't heat, and
+        # TP2X_DA-KS-MICROWAVE-0101X applied them with Remote Control off.
         SwitchDesc(
             key="lamp",
             field="x.com.samsung.da.options",
@@ -436,6 +436,7 @@ MICROWAVE_MODE = Capability(
             exists_fn=_upper_lamp_exists,
             value_fn=lambda opts: option_value(opts, "UpperLamp") != "Off",
             write_fn=_upper_lamp_write,
+            needs_remote_control=False,
         ),
         # issue #181: Filter Reminder / End Signal Reminder toggles, only on
         # boards carrying the FilterRemind_*/RemindBeep_* tokens; gated off

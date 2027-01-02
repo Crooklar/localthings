@@ -56,10 +56,13 @@ def test_cooking_writes_still_need_remote_control() -> None:
 
 
 def test_microwave_lamp_writes_waive_remote_control() -> None:
+    """#1427: the UpperLamp light was left out when the other lamp writers
+    were waived, so Smart Control off blocked it on the combi boards."""
     lamp_writers = (
         microwave._lamp_write,
         microwave._lamp_level_write,
         microwave._lamp_brightness_write,
+        microwave._upper_lamp_write,
     )
     waived = [
         d
